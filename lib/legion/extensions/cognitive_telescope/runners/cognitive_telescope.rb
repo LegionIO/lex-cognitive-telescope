@@ -7,11 +7,7 @@ module Legion
         module CognitiveTelescope
           extend self
 
-          begin
-            include Legion::Extensions::Helpers::Lex
-          rescue StandardError
-            nil
-          end
+          include Legion::Extensions::Helpers::Lex if defined?(Legion::Extensions::Helpers::Lex)
 
           def create_telescope(lens_type:, aperture: 0.5, magnification: 1.0,
                                tracking: false, engine: nil, **)
@@ -53,7 +49,7 @@ module Legion
 
           def focus(telescope_id:, target_distance:, engine: nil, **)
             eng   = resolve_engine(engine)
-            scope = eng.focus_telescope(telescope_id: telescope_id,
+            scope = eng.focus_telescope(telescope_id:    telescope_id,
                                         target_distance: target_distance)
             { success: true, telescope: scope.to_h }
           rescue ArgumentError => e

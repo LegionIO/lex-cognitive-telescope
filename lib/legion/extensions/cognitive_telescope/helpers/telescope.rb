@@ -16,9 +16,9 @@ module Legion
             @magnification = magnification.to_f.clamp(
               Constants::BASE_MAGNIFICATION, Constants::MAX_MAGNIFICATION
             ).round(10)
-            @tracking      = tracking
+            @tracking = tracking
             @focal_distance = nil
-            @created_at    = Time.now.utc
+            @created_at = Time.now.utc
           end
 
           # Increase magnification by factor; field of view narrows inversely
@@ -92,20 +92,20 @@ module Legion
 
           def to_h
             {
-              id:              @id,
-              lens_type:       @lens_type,
-              aperture:        @aperture,
-              magnification:   @magnification,
-              tracking:        @tracking,
-              focal_distance:  @focal_distance,
-              field_of_view:   field_of_view,
-              clarity:         clarity,
-              clarity_label:   clarity_label,
-              deep_field:      deep_field?,
-              wide_field:      wide_field?,
-              sharp:           sharp?,
-              blurry:          blurry?,
-              created_at:      @created_at
+              id:             @id,
+              lens_type:      @lens_type,
+              aperture:       @aperture,
+              magnification:  @magnification,
+              tracking:       @tracking,
+              focal_distance: @focal_distance,
+              field_of_view:  field_of_view,
+              clarity:        clarity,
+              clarity_label:  clarity_label,
+              deep_field:     deep_field?,
+              wide_field:     wide_field?,
+              sharp:          sharp?,
+              blurry:         blurry?,
+              created_at:     @created_at
             }
           end
 

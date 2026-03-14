@@ -5,9 +5,9 @@ RSpec.describe Legion::Extensions::CognitiveTelescope::Helpers::Observation do
 
   subject(:observation) do
     described_class.new(
-      telescope_id:           telescope_id,
-      target:                 'Alpha Centauri',
-      distance:               0.5,
+      telescope_id:            telescope_id,
+      target:                  'Alpha Centauri',
+      distance:                0.5,
       telescope_magnification: 50.0
     )
   end
@@ -96,7 +96,10 @@ RSpec.describe Legion::Extensions::CognitiveTelescope::Helpers::Observation do
     end
 
     it 'returns false for a well-resolved observation' do
-      expect(observation.faint?).to be false
+      # high magnification + very close distance = high detail (not faint)
+      obs = described_class.new(telescope_id: telescope_id, target: 'nearby',
+                                distance: 0.05, telescope_magnification: 100.0)
+      expect(obs.faint?).to be false
     end
   end
 

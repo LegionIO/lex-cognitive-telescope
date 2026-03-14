@@ -45,9 +45,9 @@ module Legion
 
             scope = fetch_telescope(telescope_id)
             obs   = Observation.new(
-              telescope_id:          scope.id,
-              target:                target,
-              distance:              distance,
+              telescope_id:            scope.id,
+              target:                  target,
+              distance:                distance,
               telescope_magnification: scope.magnification
             )
             @observations << obs
@@ -82,21 +82,14 @@ module Legion
 
           # Summary report for the observatory
           def observatory_report
-            total  = @observations.size
-            sig    = significant_observations.size
-            faint  = @observations.count(&:faint?)
-            avg    = total.zero? ? 0.0 : (@observations.sum(&:detail_level) / total).round(10)
-            deep   = @observations.max_by(&:distance)
-            wide   = @telescopes.values.min_by(&:magnification)
-
             {
               total_telescopes:    @telescopes.size,
-              total_observations:  total,
-              significant_count:   sig,
-              faint_count:         faint,
-              avg_detail:          avg,
-              deepest_observation: deep&.to_h,
-              widest_telescope:    wide&.to_h
+              total_observations:  @observations.size,
+              significant_count:   significant_observations.size,
+              faint_count:         @observations.count(&:faint?),
+              avg_detail:          avg_detail,
+              deepest_observation: deepest_observation,
+              widest_telescope:    widest_telescope
             }
           end
 
@@ -106,6 +99,21 @@ module Legion
             @telescopes.fetch(id) do
               raise ArgumentError, "telescope not found: #{id}"
             end
+          end
+
+          def avg_detail
+            total = @observations.size
+            return 0.0 if total.zero?
+
+            (@observations.sum(&:detail_level) / total).round(10)
+          end
+
+          def deepest_observation
+            @observations.max_by(&:distance)&.to_h
+          end
+
+          def widest_telescope
+            @telescopes.values.min_by(&:magnification)&.to_h
           end
         end
       end

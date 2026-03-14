@@ -33,15 +33,15 @@ module Legion
 
           def to_h
             {
-              id:            @id,
-              telescope_id:  @telescope_id,
-              target:        @target,
-              distance:      @distance,
+              id:             @id,
+              telescope_id:   @telescope_id,
+              target:         @target,
+              distance:       @distance,
               distance_label: distance_label,
-              detail_level:  @detail_level,
-              significant:   significant?,
-              faint:         faint?,
-              recorded_at:   @recorded_at
+              detail_level:   @detail_level,
+              significant:    significant?,
+              faint:          faint?,
+              recorded_at:    @recorded_at
             }
           end
 
@@ -50,7 +50,7 @@ module Legion
           # Higher magnification + closer distance = richer detail
           # Normalise magnification to 0..1 range relative to MAX_MAGNIFICATION
           def compute_detail(magnification)
-            mag_factor  = magnification.to_f.clamp(
+            mag_factor = magnification.to_f.clamp(
               Constants::BASE_MAGNIFICATION, Constants::MAX_MAGNIFICATION
             ) / Constants::MAX_MAGNIFICATION
             proximity   = 1.0 - @distance
